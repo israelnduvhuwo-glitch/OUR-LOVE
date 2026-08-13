@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Love Journey | Couple Reminders, Live Battery & Code Pairing</title>
+  <meta name="description" content="A private couple app with separate partner registration, invite code pairing, live location, battery percentage, and anniversary/birthday reminders.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="app-brand">
+        <span class="app-brand-heart">💖</span>
+        <span>Our Love Journey</span>
+      </a>
+
+      <div class="pairing-badge" id="navPairingCodeBadge">
+        Connecting...
+      </div>
+
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="#live-status" class="nav-link">Live Radar</a></li>
+          <li><a href="#reminders" class="nav-link">Reminders & Events</a></li>
+          <li><a href="#timeline" class="nav-link">Timeline</a></li>
+          <li><a href="#bucket-list" class="nav-link">Bucket List</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Premium Upgrade Nav Button -->
+        <button id="navPremiumBtn" class="premium-nav-btn">
+          ⭐ Upgrade to Premium (R10)
+        </button>
+
+        <button id="btnResetProfile" class="btn btn-secondary btn-sm" title="Disconnect / Switch Partner Profile">
+          🔄 Switch Partner
+        </button>
+
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Dark/Light Theme">
+          <span id="themeIcon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Connected Dashboard Container -->
+  <main id="mainCoupleDashboard" style="display: none;">
+    <!-- Hero & Live Relationship Clock -->
+    <section class="hero-counter-section">
+      <div class="container">
+        <div class="couple-names-header">
+          <span class="partner-name" id="displayP1Name">Partner 1</span>
+          <span style="color: var(--love-rose);">❤️</span>
+          <span class="partner-name" id="displayP2Name">Partner 2</span>
+        </div>
+        <p style="color: var(--text-secondary); font-size: 0.95rem;">Every second together is a milestone in our love story</p>
+
+        <!-- Live Counter Grid -->
+        <div class="counter-cards-grid">
+          <div class="counter-unit-card">
+            <span class="counter-number" id="cntYears">00</span>
+            <span class="counter-label">Years</span>
+          </div>
+          <div class="counter-unit-card">
+            <span class="counter-number" id="cntMonths">00</span>
+            <span class="counter-label">Months</span>
+          </div>
+          <div class="counter-unit-card">
+            <span class="counter-number" id="cntDays">00</span>
+            <span class="counter-label">Days</span>
+          </div>
+          <div class="counter-unit-card">
+            <span class="counter-number" id="cntHours">00</span>
+            <span class="counter-label">Hours</span>
+          </div>
+          <div class="counter-unit-card">
+            <span class="counter-number" id="cntMinutes">00</span>
+            <span class="counter-label">Minutes</span>
+          </div>
+          <div class="counter-unit-card">
+            <span class="counter-number" id="cntSeconds">00</span>
+            <span class="counter-label">Seconds</span>
+          </div>
+        </div>
+
+        <div class="milestone-pill-banner">
+          <span style="font-size: 1.1rem;">🎁</span>
+          <span id="milestoneBannerText">Calculating milestone...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Partner Live Location & Battery Radar (Gated by Subscription) -->
+    <section id="live-status" class="section">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div>
+            <div class="section-tag">Live Status & Battery (Premium Feature)</div>
+            <h2 class="section-heading">Partner Radar & Device Health</h2>
+          </div>
+          <button id="btnSyncLiveStatus" class="btn btn-secondary btn-sm">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+            Sync Live Status
+          </button>
+        </div>
+
+        <div class="live-status-container">
+          <!-- Partner 1 Status Card -->
+          <div class="partner-status-card">
+            <div class="partner-header">
+              <div class="partner-avatar">P1</div>
+              <div class="partner-info">
+                <h3 id="liveP1FullName">Partner 1 Full Name</h3>
+                <span style="font-size: 0.8rem; color: var(--battery-green); font-weight: 700;">🟢 Connected Device</span>
+              </div>
+            </div>
+
+            <div class="partner-contacts-box">
+              <div class="contact-row">
+                <span>📧</span>
+                <span id="liveP1Email">partner1@email.com</span>
+              </div>
+              <div class="contact-row">
+                <span>📞</span>
+                <span id="liveP1Phone">+1 234 567 8900</span>
+              </div>
+            </div>
+
+            <!-- Battery Gauge (Gated) -->
+            <div class="battery-status-box">
+              <!-- Locked overlay on Free Tier -->
+              <div class="locked-feature-overlay" style="display: flex;">
+                <span class="locked-icon">🔋🔒</span>
+                <div class="locked-title">Live Battery Locked</div>
+                <p class="locked-desc">Upgrade for R10/month to view partner's live battery percentage and charging alerts.</p>
+                <button class="btn btn-gold btn-sm btn-open-paywall">Unlock (R10)</button>
+              </div>
+
+              <div class="battery-header">
+                <span class="battery-title">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+                  Battery Level
+                </span>
+                <span class="battery-percent-text" id="liveP1BatteryPct">92%</span>
+              </div>
+              <div class="battery-track">
+                <div class="battery-fill" id="liveP1BatteryFill" style="width: 92%;"></div>
+              </div>
+              <div class="battery-charging-badge" id="liveP1Charging">
+                ⚡ Charging
+              </div>
+            </div>
+
+            <!-- Location Box (Gated) -->
+            <div class="location-status-box">
+              <!-- Locked overlay on Free Tier -->
+              <div class="locked-feature-overlay" style="display: flex;">
+                <span class="locked-icon">📍🔒</span>
+                <div class="locked-title">Live GPS Location Locked</div>
+                <p class="locked-desc">Upgrade to see where your partner is right now.</p>
+                <button class="btn btn-gold btn-sm btn-open-paywall">Unlock (R10)</button>
+              </div>
+
+              <div class="location-place-title">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="color: var(--love-rose);"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                <span id="liveP1Location">Home / Local</span>
+              </div>
+              <div class="location-coordinates" id="liveP1Coords">40.7128°, -74.0060°</div>
+            </div>
+          </div>
+
+          <!-- Partner 2 Status Card -->
+          <div class="partner-status-card">
+            <div class="partner-header">
+              <div class="partner-avatar" style="background: linear-gradient(135deg, #ec4899, #f59e0b);">P2</div>
+              <div class="partner-info">
+                <h3 id="liveP2FullName">Partner 2 Full Name</h3>
+                <span style="font-size: 0.8rem; color: var(--battery-green); font-weight: 700;">🟢 Connected Device</span>
+              </div>
+            </div>
+
+            <div class="partner-contacts-box">
+              <div class="contact-row">
+                <span>📧</span>
+                <span id="liveP2Email">partner2@email.com</span>
+              </div>
+              <div class="contact-row">
+                <span>📞</span>
+                <span id="liveP2Phone">+1 234 567 8901</span>
+              </div>
+            </div>
+
+            <!-- Battery Gauge (Gated) -->
+            <div class="battery-status-box">
+              <!-- Locked overlay on Free Tier -->
+              <div class="locked-feature-overlay" style="display: flex;">
+                <span class="locked-icon">🔋🔒</span>
+                <div class="locked-title">Partner Battery Locked</div>
+                <p class="locked-desc">Upgrade for R10/month to view partner's live battery percentage.</p>
+                <button class="btn btn-gold btn-sm btn-open-paywall">Unlock (R10)</button>
+              </div>
+
+              <div class="battery-header">
+                <span class="battery-title">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+                  Battery Level
+                </span>
+                <span class="battery-percent-text" id="liveP2BatteryPct">78%</span>
+              </div>
+              <div class="battery-track">
+                <div class="battery-fill" id="liveP2BatteryFill" style="width: 78%;"></div>
+              </div>
+              <div class="battery-charging-badge" id="liveP2Charging" style="display: none;">
+                ⚡ Charging
+              </div>
+            </div>
+
+            <!-- Location Box (Gated) -->
+            <div class="location-status-box">
+              <!-- Locked overlay on Free Tier -->
+              <div class="locked-feature-overlay" style="display: flex;">
+                <span class="locked-icon">📍🔒</span>
+                <div class="locked-title">Live GPS Location Locked</div>
+                <p class="locked-desc">Upgrade to see where your partner is right now.</p>
+                <button class="btn btn-gold btn-sm btn-open-paywall">Unlock (R10)</button>
+              </div>
+
+              <div class="location-place-title">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="color: var(--love-rose);"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                <span id="liveP2Location">City Center</span>
+              </div>
+              <div class="location-coordinates" id="liveP2Coords">40.7829°, -73.9654°</div>
+            </div>
+          </div>
+
+          <!-- Mutual Distance Banner (Gated) -->
+          <div class="distance-together-banner">
+            <div>
+              <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Mutual Distance</div>
+              <div class="distance-value" id="liveDistanceValue">🔒 Distance Locked (Upgrade to View)</div>
+              <p style="font-size: 0.825rem; color: var(--text-secondary);" id="liveDistanceSubtext">Live calculated distance between partners</p>
+            </div>
+            <button class="btn btn-gold btn-sm btn-open-paywall">👑 Upgrade Plan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Smart Reminders & Events Hub (Anniversaries & Birthdays) -->
+    <section id="reminders" class="section">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div>
+            <div class="section-tag">Important Dates</div>
+            <h2 class="section-heading">Anniversaries & Birthday Reminders</h2>
+          </div>
+          <button id="btnAddReminder" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Add Event Reminder
+          </button>
+        </div>
+
+        <div class="reminders-grid" id="remindersGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. Love Journey Memory Capsule & Timeline -->
+    <section id="timeline" class="section">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div>
+            <div class="section-tag">Love Story</div>
+            <h2 class="section-heading">Our Timeline & Memories</h2>
+          </div>
+          <button id="btnAddMemory" class="btn btn-secondary btn-sm">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Add Memory
+          </button>
+        </div>
+
+        <div class="timeline-container" id="timelineContainer"></div>
+      </div>
+    </section>
+
+    <!-- 4. Couple Shared Bucket List -->
+    <section id="bucket-list" class="section">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div>
+            <div class="section-tag">Shared Dreams</div>
+            <h2 class="section-heading">Couple Bucket List</h2>
+          </div>
+          <button id="btnAddBucket" class="btn btn-secondary btn-sm">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Add Idea
+          </button>
+        </div>
+
+        <div class="bucket-list-wrapper">
+          <div class="bucket-progress-header">
+            <span style="font-weight: 700; font-size: 1.05rem;">Adventures Together</span>
+            <span id="bucketProgressText" style="font-size: 0.875rem; color: var(--love-rose); font-weight: 700;"></span>
+          </div>
+          <div class="bucket-items-list" id="bucketItemsList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Multi-Step Onboarding Modal -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-box">
+      
+      <!-- STEP 1: Personal Sign-Up Details Form -->
+      <div id="authStep1">
+        <div class="modal-header">
+          <div>
+            <h3 style="font-size: 1.45rem;">Step 1: Your Profile Details 💖</h3>
+            <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 4px;">
+              Each partner enters their own information to join the journey.
+            </p>
+          </div>
+        </div>
+
+        <form id="step1ProfileForm">
+          <!-- 4 Required Fields -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="regFirstName">Your Name (First Name) *</label>
+              <input type="text" id="regFirstName" class="form-input" placeholder="e.g. Alex" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regSurname">Your Surname (Last Name) *</label>
+              <input type="text" id="regSurname" class="form-input" placeholder="e.g. Miller" required>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="regEmail">Email Address (Unique) *</label>
+              <input type="email" id="regEmail" class="form-input" placeholder="alex@email.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regPhone">Phone Number (Unique) *</label>
+              <input type="tel" id="regPhone" class="form-input" placeholder="+27 82 123 4567" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regBirthday">Your Birthday (For celebration reminders)</label>
+            <input type="date" id="regBirthday" class="form-input">
+          </div>
+
+          <div id="authErrorMsg" class="form-error-msg"></div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem; padding: 0.9rem;">
+            Proceed to Code Pairing ➔
+          </button>
+        </form>
+      </div>
+
+      <!-- STEP 2: Pairing Option Screen (Generate Code vs Enter Code) -->
+      <div id="authStep2" style="display: none;">
+        <div class="modal-header">
+          <div>
+            <h3 style="font-size: 1.45rem;">Step 2: Connect with Partner 🔗</h3>
+            <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 4px;">
+              Choose whether to generate an invite code or enter a code from your partner.
+            </p>
+          </div>
+          <button id="btnBackToStep1" class="btn btn-secondary btn-sm">⬅ Back</button>
+        </div>
+
+        <div class="pairing-choices-grid">
+          <div class="pairing-choice-card selected" id="optionGenerateCode">
+            <div style="font-size: 1.8rem; margin-bottom: 0.35rem;">💌</div>
+            <strong style="font-size: 1rem;">Generate Code</strong>
+            <p style="font-size: 0.775rem; color: var(--text-secondary); margin-top: 2px;">
+              I want to generate and send a code to my partner
+            </p>
+          </div>
+
+          <div class="pairing-choice-card" id="optionEnterCode">
+            <div style="font-size: 1.8rem; margin-bottom: 0.35rem;">🔑</div>
+            <strong style="font-size: 1rem;">Enter Code</strong>
+            <p style="font-size: 0.775rem; color: var(--text-secondary); margin-top: 2px;">
+              I received an invite code from my partner
+            </p>
+          </div>
+        </div>
+
+        <!-- Action A: Generate Code & Start Space -->
+        <div id="sectionGenerateAction">
+          <div class="form-group">
+            <label class="form-label" for="regAnniversary">Relationship Anniversary Date *</label>
+            <input type="date" id="regAnniversary" class="form-input">
+            <small style="font-size: 0.75rem; color: var(--text-muted);">The date your relationship officially started.</small>
+          </div>
+
+          <button id="btnDoGenerateCode" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem; padding: 0.9rem;">
+            💖 Generate Code & Invite Partner
+          </button>
+        </div>
+
+        <!-- Action B: Enter Partner's Code -->
+        <div id="sectionEnterAction" style="display: none;">
+          <div class="form-group">
+            <label class="form-label" for="regPairingCode">Enter Partner's Invite Code *</label>
+            <input type="text" id="regPairingCode" class="form-input" placeholder="e.g. LOVE-8392" style="text-transform: uppercase; font-weight: 800; letter-spacing: 0.1em; text-align: center; font-size: 1.2rem;">
+            <small style="font-size: 0.75rem; color: var(--text-muted);">Type the 6-character code your partner sent you.</small>
+          </div>
+
+          <div id="step2ErrorMsg" class="form-error-msg"></div>
+
+          <button id="btnDoConnectWithCode" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem; padding: 0.9rem;">
+            🔗 Connect with Partner's Code
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Waiting for Partner Screen Modal -->
+  <div class="modal-overlay" id="waitingPartnerModal">
+    <div class="modal-box" style="text-align: center;">
+      <div style="font-size: 3rem; margin-bottom: 0.5rem;">💌</div>
+      <h3 style="font-size: 1.5rem;">Your Couple Invite Code</h3>
+      <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px;">
+        Send this pairing code to your partner so they can join from their device:
+      </p>
+
+      <div class="pairing-code-display" id="waitingPairingCodeDisplay">
+        LOVE-XXXX
+      </div>
+
+      <div style="display: flex; gap: 0.75rem; justify-content: center; margin-bottom: 1.5rem; flex-wrap: wrap;">
+        <button id="btnCopyPairingCode" class="btn btn-secondary">
+          📋 Copy Code
+        </button>
+        <button id="btnSharePairingCode" class="btn btn-primary">
+          📲 Send via WhatsApp / SMS
+        </button>
+      </div>
+
+      <div style="background: var(--bg-tertiary); border-radius: var(--radius-lg); padding: 1rem 1.25rem; margin-bottom: 1.5rem;">
+        <span class="waiting-pulse-dot"></span>
+        <span style="font-size: 0.875rem; color: var(--text-secondary);">Waiting for partner to enter code... (Syncs automatically in real-time)</span>
+      </div>
+
+      <!-- Demo Simulator Quick Test Button -->
+      <div style="border-top: 1px solid var(--border-subtle); padding-top: 1rem;">
+        <button id="btnSimulatePartner2Join" class="btn btn-secondary btn-sm" style="width: 100%; border-style: dashed; color: var(--love-rose);">
+          🧪 Test Simulator: Instant-Pair as Partner 2 (1-Click Test)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subscription / Paywall Modal (R10 Monthly / R100 Yearly) -->
+  <div class="modal-overlay" id="paywallModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size: 1.45rem; color: var(--love-gold); display: flex; align-items: center; gap: 0.4rem;">
+            👑 Our Love Journey Premium
+          </h3>
+          <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 4px;">
+            One partner pays, and <strong>both partners get unlocked automatically!</strong>
+          </p>
+        </div>
+        <button id="closePaywallModalBtn" class="btn-icon" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Pricing Plan Toggle -->
+      <div class="pricing-plans-grid">
+        <!-- Monthly Plan R10 -->
+        <div class="pricing-plan-card selected" id="planMonthlyCard">
+          <strong style="font-size: 1.05rem;">Monthly Plan</strong>
+          <div class="plan-price-large">R10</div>
+          <div class="plan-billing-cycle">Billed R10 every month</div>
+          <small style="color: var(--text-muted); font-size: 0.75rem;">Cancel anytime</small>
+        </div>
+
+        <!-- Yearly Plan R100 -->
+        <div class="pricing-plan-card" id="planYearlyCard">
+          <span class="plan-badge-save">SAVE R20</span>
+          <strong style="font-size: 1.05rem;">Yearly Plan</strong>
+          <div class="plan-price-large">R100</div>
+          <div class="plan-billing-cycle">Billed R100 for the full year</div>
+          <small style="color: var(--love-gold); font-size: 0.75rem;">Best Value (2 months free!)</small>
+        </div>
+      </div>
+
+      <!-- Premium Features Included -->
+      <div class="premium-perks-list">
+        <div class="perk-item">
+          <span class="perk-icon">🔋</span>
+          <span><strong>Live Partner Battery:</strong> See exact % and charging alerts</span>
+        </div>
+        <div class="perk-item">
+          <span class="perk-icon">📍</span>
+          <span><strong>Live Location Radar:</strong> Real-time mutual distance calculation</span>
+        </div>
+        <div class="perk-item">
+          <span class="perk-icon">🔔</span>
+          <span><strong>Live Notifications:</strong> Low battery (<20%) & distance alerts</span>
+        </div>
+        <div class="perk-item">
+          <span class="perk-icon">💖</span>
+          <span><strong>1 Payment for Both:</strong> Other partner does NOT pay a cent!</span>
+        </div>
+      </div>
+
+      <button id="btnProcessPayment" class="btn btn-gold" style="width: 100%; padding: 1rem; font-size: 1rem;">
+        👑 Pay R10 & Unlock for Both Partners
+      </button>
+    </div>
+  </div>
+
+  <!-- Add Reminder Modal -->
+  <div class="modal-overlay" id="addReminderModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Add Event Reminder 💌</h3>
+        <button id="closeReminderModalBtn" class="btn-icon" aria-label="Close">✕</button>
+      </div>
+      <form id="addReminderForm">
+        <div class="form-group">
+          <label class="form-label" for="newReminderTitle">Event Title</label>
+          <input type="text" id="newReminderTitle" class="form-input" placeholder="e.g. Valentine's Dinner / Proposal Day" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="newReminderDate">Date</label>
+          <input type="date" id="newReminderDate" class="form-input" required>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="newReminderType">Category</label>
+            <select id="newReminderType" class="form-select">
+              <option value="anniversary">Anniversary</option>
+              <option value="birthday">Birthday</option>
+              <option value="date_night">Date Night</option>
+              <option value="travel">Trip / Vacation</option>
+              <option value="custom">Special Event</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="newReminderIcon">Emoji Icon</label>
+            <input type="text" id="newReminderIcon" class="form-input" placeholder="💍 / ✈️ / 🌹" value="🌹">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Save Reminder</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Memory Modal -->
+  <div class="modal-overlay" id="addMemoryModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Capture a Memory ✨</h3>
+        <button id="closeMemoryModalBtn" class="btn-icon" aria-label="Close">✕</button>
+      </div>
+      <form id="addMemoryForm">
+        <div class="form-group">
+          <label class="form-label" for="newMemTitle">Memory Title</label>
+          <input type="text" id="newMemTitle" class="form-input" placeholder="e.g. Our First Road Trip" required>
+        </div>
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="newMemDate">Date of Memory</label>
+            <input type="date" id="newMemDate" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="newMemEmoji">Emoji</label>
+            <input type="text" id="newMemEmoji" class="form-input" value="💖">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="newMemDesc">Heartfelt Story / Note</label>
+          <textarea id="newMemDesc" class="form-textarea" rows="3" placeholder="Write down how you felt and what made this moment special..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Save Memory</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Bucket List Item Modal -->
+  <div class="modal-overlay" id="addBucketModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Add Bucket List Idea 🌟</h3>
+        <button id="closeBucketModalBtn" class="btn-icon" aria-label="Close">✕</button>
+      </div>
+      <form id="addBucketForm">
+        <div class="form-group">
+          <label class="form-label" for="newBucketTitle">Bucket List Goal</label>
+          <input type="text" id="newBucketTitle" class="form-input" placeholder="e.g. Take a hot air balloon ride in Cappadocia" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="newBucketCategory">Category</label>
+          <select id="newBucketCategory" class="form-select">
+            <option value="travel">Travel</option>
+            <option value="dates">Date Ideas</option>
+            <option value="food">Food & Cooking</option>
+            <option value="adventure">Adventure</option>
+            <option value="life">Life Milestones</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Add to Bucket List</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-content">
+        Made with ❤️ for couples • <strong>Our Love Journey</strong> • Connecting two hearts across every distance.
+      </p>
+    </div>
+  </footer>
+
+  <script src="data-store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
